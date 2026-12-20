@@ -1,0 +1,6 @@
+__pycache__/
+dev/node_modules/
+dev/BridgeProbe.exe
+dev/WindowIconCheck.exe
+data/
+*.log

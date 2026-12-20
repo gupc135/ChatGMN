@@ -1,0 +1,26 @@
+# Runtime data and local discussion logs
+runs/
+dist/
+output/
+build/
+chatroom/data/
+
+# Tooling and generated binaries
+chatroom/dev/node_modules/
+chatroom/dev/BridgeProbe.exe
+chatroom/dev/WindowIconCheck.exe
+chatroom/windows/webview2/
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
+*.zip
+*.sqlite*
+*.db
+*.log
+
+# Local secrets and OS noise
+.env
+.env.*
+Thumbs.db
+.DS_Store

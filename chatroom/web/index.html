@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>合议位 ChatGMN</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 20x20 24x24 28x28 32x32 36x36 40x40 44x44 48x48 56x56 64x64 72x72 80x80 96x96 128x128 256x256">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/marked.js"></script><script defer src="/purify.js"></script><script defer src="/app.js"></script>
+</head>
+<body>
+<div id="shade" hidden></div>
+<aside id="left">
+ <div class="brand"><img src="/logo.svg" width="36" alt="">合议位 <span>ChatGMN</span></div>
+ <button id="create" class="primary"><i data-icon="plus"></i>新建房间</button>
+ <label class="search"><i data-icon="search"></i><input id="filter" placeholder="搜索房间" aria-label="搜索房间"></label>
+ <div class="label">聊天室<span id="count"></span></div><nav id="rooms"></nav>
+ <footer><span class="local"><i data-icon="disk"></i><span id="connected">正在连接</span></span><button id="help" class="icon" title="使用说明" aria-label="使用说明"><i data-icon="help"></i></button></footer>
+</aside>
+<main>
+ <header>
+  <button id="menu" class="icon" aria-label="房间列表"><i data-icon="menu"></i></button>
+  <i data-icon="hash"></i><h1 id="title">综合讨论</h1>
+  <button id="rename" class="icon" title="重命名" aria-label="重命名"><i data-icon="edit"></i></button>
+  <div class="spacer"></div>
+  <button id="board"><i data-icon="review"></i>议题 <span id="openCount">0</span></button>
+  <button id="export" title="导出 Markdown"><i data-icon="download"></i><span>导出记录</span></button>
+  <button id="panel" class="icon" title="成员和设置" aria-label="成员和设置"><i data-icon="panel"></i></button>
+ </header>
+ <section id="feed" aria-label="聊天记录">
+  <div id="welcome" hidden>
+   <img src="/hero.svg" alt="" width="250">
+   <h2>一起聊点什么？</h2>
+   <p>向 GPT 和 Gemini 提问，或用 @ 邀请指定成员发言</p>
+   <div class="examples">
+    <button data-template="比较方案"><i data-icon="split"></i>比较方案</button>
+    <button data-template="头脑风暴"><i data-icon="bulb"></i>头脑风暴</button>
+    <button data-template="交叉评审"><i data-icon="review"></i>交叉评审</button>
+   </div>
+  </div>
+  <div id="messages"></div>
+ </section>
+ <div id="compose">
+  <div id="activity" hidden><span class="pulse"></span><span id="progress"></span><button id="stop"><i data-icon="stop"></i>停止</button></div>
+  <div class="box">
+   <div id="quote" hidden><span></span><button class="icon" aria-label="取消引用"><i data-icon="x"></i></button></div>
+   <div id="attachment" hidden><span></span><button class="icon" aria-label="移除附件"><i data-icon="x"></i></button></div>
+   <textarea id="input" rows="3" maxlength="12000" placeholder="输入消息，或以 @GPT、@Gemini 开头点名…" aria-label="输入消息"></textarea>
+   <div class="bar">
+    <button id="attach" class="icon" title="添加 UTF-8 文本或 Markdown" aria-label="添加附件"><i data-icon="paperclip"></i></button>
+    <input type="file" id="file" accept=".txt,.md" hidden>
+    <label class="target"><i data-icon="at"></i><select id="target" aria-label="发给"><option value="all">全体成员</option></select><i data-icon="down"></i></label>
+    <div class="spacer"></div>
+    <button id="send" class="primary" disabled><span>发送</span><i data-icon="send"></i></button>
+   </div>
+  </div>
+  <div class="hint"><span id="hint">Enter 发送 · Shift + Enter 换行</span></div>
+ </div>
+</main>
+<aside id="right">
+ <h3>房间成员<span id="num"></span><button id="closePanel" class="icon" aria-label="关闭设置"><i data-icon="x"></i></button></h3>
+ <div id="members"></div>
+ <button id="desktop"><i data-icon="panel"></i><span>绑定桌面会话</span></button>
+ <hr>
+ <h3>讨论设置</h3>
+ <div id="modes">
+  <button data-mode="chat"><i data-icon="bubble"></i><span>自由聊天<small>按点名接力，随时插话</small></span><b></b></button>
+  <button data-mode="round"><i data-icon="layers"></i><span>圆桌讨论<small>先独立回答，再交叉审查</small></span><b></b></button>
+ </div>
+ <div class="round-title">最多讨论轮数</div>
+ <div id="rounds" aria-label="轮数上限"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button></div>
+ <p id="rule"></p>
+ <div class="notice"><i data-icon="lock"></i><span>记录保存在本机。提问和本房间近期消息会发送给被点名的模型。</span></div>
+</aside>
+<dialog id="roomDialog"><form id="roomForm"><h2></h2><input id="name" maxlength="36" required placeholder="输入房间名" aria-label="房间名"><div><button type="button" data-close>取消</button><button class="primary" type="submit">确定</button></div></form></dialog>
+<dialog id="guide"><h2>使用合议位 ChatGMN</h2>
+<p><strong>桌面会话</strong>　在右侧点击「绑定桌面会话」，每个房间可独立选择 Codex 或 Antigravity 原对话。默认使用独立 CLI。请勿跨房间复用有敏感内容的会话。</p>
+<p><strong>议题</strong>　点击成员发言的「质疑」可直接追问原作者。点击顶部「议题」查看原话、回应、保留的分歧及用户决定。重新开启只改变状态，点击「继续追问」可撰写新问题。</p>
+<p><strong>自由聊天</strong>　默认向已接入的成员提问。开头写 @GPT、@Gemini 或 @all 会覆盖下方选择。只有本次被邀请的成员能互相点名，接力受轮数限制。</p>
+<p><strong>圆桌讨论</strong>　GPT 和 Gemini 同轮独立作答。第二轮起核对引用和提案，双方明确同意后可提前结束。选 1 轮只做独立判断。</p>
+<p><strong>插话和停止</strong>　插话在当前轮结束后替代余下轮次，按新问题重新计轮。停止不会撤回已经提交的请求。关闭窗口后当前讨论仍会继续。</p>
+<p><strong>共享范围</strong>　单独点名不等于私聊。后续问题会带上同房间最近 24 条以内的公开发言、引用和所选文件全文。需要隔离时请新建房间。聊天会使用现有 CLI 登录并消耗账号额度。</p>
+<p>成员可选表示已检测到 CLI，登录与额度以实际调用为准。可添加 UTF-8 编码的 TXT 或 Markdown 文件，消息和附件合计最多 12000 字符。</p>
+<button data-close class="primary">知道了</button></dialog>
+<dialog id="sessions">
+ <h2>绑定桌面原会话</h2>
+ <p>Codex 请选桌面已打开的会话。Antigravity 请保持目标对话选中、输入框留空。发送时会短暂切到该窗口，随后尝试切回。输入期间请勿打字或切换窗口。</p>
+ <label>GPT · Codex<select id="codexSession"></select></label>
+ <label>Gemini · Antigravity<select id="geminiSession"></select></label>
+ <p id="sessionNotice"></p>
+ <p>绑定后提问和近期房间记录会进入原会话，回复会带回房间。原会话沿用自己的模型和权限，可能引用其历史内容。停止等待无法撤回已投递消息。</p>
+ <div class="actions"><button id="reloadSessions">刷新列表</button><button data-close>取消</button><button class="primary" id="saveSessions">保存绑定</button></div>
+</dialog>
+<dialog id="issueList">
+ <h2>议题与分歧</h2>
+ <p>记录原话和当事人的回应。停止讨论或用户结束议题，都不会被标成双方共识。</p>
+ <div id="cards"></div><div class="actions"><button data-close class="primary">返回讨论</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
