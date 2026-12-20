@@ -32,11 +32,11 @@
 
 当前默认沿用 [roundtable.py](../roundtable.py) 中的 GPT-6.3 Astra High 和 Gemini 4 Neon High。可在右侧「房间成员」下方直接切换 GPT（模型与推理强度）和 Gemini 模型，设置自动持久化到本地数据库 `data/rooms.sqlite3`；绑定桌面原会话时沿用原窗口模型，运行讨论期间暂禁切换。GPT 使用 Codex 的 ChatGPT 登录，Gemini 使用 Antigravity 登录。程序检查 GPT 登录方式，去掉常见 API Key 环境变量。成员旁绿点表示找到 CLI，账号状态和剩余额度以实际请求为准。
 
-应用参考 [Crosstalk 项目 README（一手资料）](https://github.com/BladLust/crosstalk) 的房间、点名和历史记录设计，在 Windows 上独立实现。默认使用独立 CLI。选择「绑定桌面会话」后，提问和近期房间记录会进入选中的原会话，模型可能引用该会话的历史内容。停止等待不能撤回已提交的消息。
+本项目是在 [Crosstalk](https://github.com/BladLust/crosstalk) 仅支持 macOS 的情况下，参照其房间、点名和历史记录设计，在 Windows 上独立重写并优化而成的。默认使用独立 CLI。选择「绑定桌面会话」后，提问和近期房间记录会进入选中的原会话，模型可能引用该会话的历史内容。停止等待不能撤回已提交的消息。
 
 Antigravity 可在后台待命，发送时会短暂切到原窗口，提交后尝试恢复先前的窗口。请保持目标会话打开、输入框留空，写入时不要打字或切换窗口。程序会逐段核对文本，遇到草稿、内容变化或超时会停止，不会自动清空输入框或重发。若输入中断，请先核对原窗口中的草稿及发送记录。
 
-[providers.py](providers.py) 的 Provider 接口定义了 label、model、status 及 ask(prompt, cancel) 方法。Claude 和 DSH 目前由 Reserved 占位。实际接入时按以下步骤操作。
+[providers.py](providers.py) 的 `Provider` 接口定义了 `label`、`model`、`status` 及 `ask(prompt, cancel)` 方法。ChatGMN 支持多 Agent 扩展：当前已接入 **GPT**（Codex CLI）和 **Gemini**（Antigravity CLI），**Claude** 和 **DeepSeek（DSH）** 由 `Reserved` 占位作为预留扩展位；也可以根据需要自行添加更多 Agent。实际接入时按以下步骤操作。
 
 1. 在 providers.py 实现适配器，检测依赖后将 status 设为 ready 或 missing。ask 返回非空文本，失败抛出不含隐私和凭据的 RuntimeError。
 2. 使用 cancel.track(process) 注册本次创建的进程，或在 SDK 中响应 cancel.event。限制超时，落实只读权限，不把不可信消息拼进 Shell 命令。

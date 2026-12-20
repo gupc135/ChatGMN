@@ -1,5 +1,9 @@
 # 合议位 ChatGMN · Windows 多 Agent 聊天室与双模型圆桌
 
+> **项目来源与致谢**：由于 [Crosstalk](https://github.com/BladLust/crosstalk) 目前仅支持 macOS，**合议位 ChatGMN** 是在此背景下参照 [Crosstalk](https://github.com/BladLust/crosstalk) 的多房间聊天室、@ 点名接力与历史记录设计，面向 Windows 平台独立重写并优化而成的（新增原生 WebView2 桌面端、多尺寸高清图标、模型与推理强度切换、结构化圆桌共识、定向质疑议题板与桌面原会话绑定等）。
+>
+> **多 Agent 扩展**：ChatGMN 支持多 Agent 扩展，当前架构包含 **GPT**（Codex CLI，已接入）、**Gemini**（Antigravity CLI，已接入），以及 **Claude**、**DeepSeek（DSH）**（已预留扩展位，由 `Reserved` 占位），可通过 [chatroom/providers.py](chatroom/providers.py) 的 `Provider` 接口根据需要自行接入或添加更多 Agent（接入步骤见 [模型与扩展说明](chatroom/README.md#模型与扩展)）。
+
 Windows 图形界面可直接从 Release 下载 `ChatGMN-v1.0.0-windows-x64.zip` 解压后双击 `ChatGMN.exe`（原生 WebView2 窗口，内嵌多尺寸高清图标，可直接固定到任务栏或发送到桌面快捷方式）。从源码克隆时，请先在项目根目录运行 `python -X utf8 -B chatroom/windows/build_launcher.py` 构建原生启动器 `ChatGMN.exe` 和桌面桥接组件 `chatroom/windows/AntigravityBridge.exe`（需 Windows x64 与 .NET Framework 4.x，WebView2 SDK 自动拉取缓存）。原 [启动聊天室.cmd](启动聊天室.cmd) 已保留并优先调用 `ChatGMN.exe`。[合议位 ChatGMN 使用说明](chatroom/README.md) 介绍多房间、模型切换、点名接力、圆桌报告、插话、停止和 Markdown 导出。下面是原有命令行与 Skill 的用法。
 
 ## 在 Antigravity 或 Codex 中直接使用
